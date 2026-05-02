@@ -1,0 +1,11 @@
+[
+  {
+    "requestId": "R001",
+    "hospitalId": "H001",
+    "bloodGroup": "A+",
+    "quantity": 2,
+    "requestDate": "2026-03-01",
+    "status": "pending",
+    "fulfilledDate": null
+  }
+]

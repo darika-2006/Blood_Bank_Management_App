@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: blood-bank-management
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bloodbank_db
+    username: postgres
+    password: darika_2006
+    driver-class-name: org.postgresql.Driver
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+
+
+logging:
+  level:
+    root: INFO
+    com:
+      bloodbank: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# JWT Configuration
+app:
+  jwt:
+    secret: your-secret-key-change-this-in-production-make-it-long-and-secure-key-here
+    expiration: 86400000 # 24 hours in milliseconds
+  name: Blood Bank Management System
+  version: 1.0.0
+  description: Complete Blood Bank Management System with Role-Based Access Control
+
+server:
+  port: 9090

@@ -1,0 +1,11 @@
+[
+  {
+    "unitId": "U001",
+    "bloodGroup": "A+",
+    "quantity": 5,
+    "expiryDate": "2026-08-31",
+    "donorId": "D001",
+    "hospitalId": "H001",
+    "status": "available"
+  }
+]

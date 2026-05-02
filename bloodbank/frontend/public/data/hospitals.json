@@ -1,0 +1,9 @@
+[
+  {
+    "hospitalId": "H001",
+    "name": "City General Hospital",
+    "contactNumber": "555-0200",
+    "email": "contact@citygeneral.org",
+    "address": "45 Health Ave"
+  }
+]

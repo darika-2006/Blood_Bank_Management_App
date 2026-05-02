@@ -1,0 +1,205 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: transparent;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.dashboard-welcome {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  background: rgba(17, 25, 40, 0.65);
+  padding: 2.25rem 2.5rem;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(17, 25, 40, 0.45), 0 0 30px rgba(124, 92, 255, 0.2);
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-header h1 {
+  margin: 0 0 0.5rem 0;
+  color: #f5f7ff;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.role-info {
+  margin: 0;
+  color: #a8b3cf;
+  font-size: 1rem;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-left: 0.5rem;
+  color: #f5f7ff;
+  background: rgba(17, 25, 40, 0.7);
+  border: 1px solid rgba(124, 92, 255, 0.6);
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.25);
+}
+
+.role-badge.admin {
+  border-color: rgba(124, 92, 255, 0.6);
+}
+
+.role-badge.hospital {
+  border-color: rgba(77, 168, 255, 0.6);
+}
+
+.role-badge.donor {
+  border-color: rgba(255, 93, 162, 0.6);
+}
+
+.dashboard-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.dashboard-section {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.dashboard-section h2 {
+  margin: 2rem 0 1.25rem;
+  color: #f5f7ff;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.dashboard-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-panel {
+  background: rgba(17, 25, 40, 0.65);
+  padding: 1.75rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(17, 25, 40, 0.35), 0 0 24px rgba(124, 92, 255, 0.15);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard-panel h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #f5f7ff;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-grid span {
+  display: block;
+  font-size: 0.85rem;
+  color: #a8b3cf;
+}
+
+.stat-grid strong {
+  font-size: 1.1rem;
+  color: #f5f7ff;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  width: fit-content;
+}
+
+.status-pill.ok {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+
+.status-pill.wait {
+  background: rgba(255, 93, 162, 0.18);
+  color: #ff5da2;
+}
+
+.dashboard-card {
+  background: rgba(17, 25, 40, 0.65);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(17, 25, 40, 0.35), 0 0 24px rgba(124, 92, 255, 0.15);
+  backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 45px rgba(17, 25, 40, 0.4), 0 0 32px rgba(124, 92, 255, 0.25);
+}
+
+.dashboard-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #f5f7ff;
+  font-size: 1.25rem;
+}
+
+.dashboard-card p {
+  margin: 0 0 1rem 0;
+  color: #a8b3cf;
+  font-size: 0.95rem;
+}
+
+.dashboard-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-card li {
+  padding: 0.5rem 0;
+  color: #a8b3cf;
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-card li::before {
+  content: none;
+  margin-right: 0;
+}
+
+@media (max-width: 768px) {
+  .dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

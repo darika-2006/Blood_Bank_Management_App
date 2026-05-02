@@ -1,0 +1,10 @@
+[
+  {
+    "adminId": "A001",
+    "username": "admin",
+    "passwordHash": "$2b$...",
+    "name": "System Admin",
+    "contactNumber": "555-0300",
+    "email": "admin@bloodbank.org"
+  }
+]

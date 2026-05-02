@@ -1,0 +1,10 @@
+[2026-02-24 16:02:52] DONOR REGISTERED: ID=67 Name=Shailaja Maickel Raj BloodGroup=O+
+[2026-02-24 16:06:29] HOSPITAL REGISTERED: username=Mazhar HospitalName=Mazhal
+[2026-02-24 16:15:03] INVENTORY UPDATED: 1 blood group(s) saved.
+[2026-02-24 16:15:03] DONATION RECORDED: DonorID=67 Name=Shailaja Maickel Raj BloodGroup=O+ Units=4 Date=2026-02-24
+[2026-02-24 16:18:56] BLOOD REQUEST: 2026-02-24 | Mazhal requested 2 unit(s) of O+ | Remaining: 2
+[2026-02-24 16:18:56] INVENTORY UPDATED: 1 blood group(s) saved.
+[2026-02-24 16:48:13] HOSPITAL REGISTERED: username=hos HospitalName=HOSPITAL
+[2026-02-24 16:54:05] DONOR REGISTERED: ID=47 Name=Darika S BloodGroup=A+
+[2026-02-24 16:54:56] INVENTORY UPDATED: 2 blood group(s) saved.
+[2026-02-24 16:54:56] DONATION RECORDED: DonorID=47 Name=Darika S BloodGroup=A+ Units=5 Date=2026-02-24
