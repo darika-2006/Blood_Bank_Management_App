@@ -1,10 +1,8 @@
 import { ActivityLog } from '../models/ActivityLog'
-import { getItem, addItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'activityLog'
-
-export function listActivityLog(): ActivityLog[] {
-  return getItem<ActivityLog>(KEY)
+export function listActivityLog(): Promise<ActivityLog[]> {
+  return apiRequest<ActivityLog[]>('/activity-log')
 }
 
 export function logAction(action: string, userId?: string, details?: string) {
@@ -15,5 +13,5 @@ export function logAction(action: string, userId?: string, details?: string) {
     timestamp: new Date().toISOString(),
     details
   }
-  addItem<ActivityLog>(KEY, log)
+  return apiRequest<ActivityLog>('/activity-log', { method: 'POST', body: JSON.stringify(log) })
 }

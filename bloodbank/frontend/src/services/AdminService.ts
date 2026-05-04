@@ -1,24 +1,18 @@
 import { Admin } from '../models/Admin'
-import { getItem, addItem, updateItem, removeItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'admins'
-
-export function listAdmins(): Admin[] {
-  return getItem<Admin>(KEY)
+export function listAdmins(): Promise<Admin[]> {
+  return apiRequest<Admin[]>('/admins')
 }
 
 export function createAdmin(a: Admin) {
-  const admins = getItem<Admin>(KEY)
-  if (admins.length > 0) {
-    return
-  }
-  addItem<Admin>(KEY, a)
+  return apiRequest<Admin>('/admins', { method: 'POST', body: JSON.stringify(a) })
 }
 
 export function updateAdmin(id: string, patch: Partial<Admin>) {
-  updateItem<Admin>(KEY, i => i.adminId === id, i => ({ ...i, ...patch }))
+  return apiRequest<Admin>(`/admins/${id}`, { method: 'PUT', body: JSON.stringify(patch) })
 }
 
 export function deleteAdmin(id: string) {
-  removeItem<Admin>(KEY, i => i.adminId === id)
+  return apiRequest<void>(`/admins/${id}`, { method: 'DELETE' })
 }

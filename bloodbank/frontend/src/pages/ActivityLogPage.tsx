@@ -9,8 +9,8 @@ const ActivityLogPage: React.FC = () => {
     loadLogs()
   }, [])
 
-  const loadLogs = () => {
-    const allLogs = listActivityLog()
+  const loadLogs = async () => {
+    const allLogs = await listActivityLog()
     setLogs(allLogs.reverse()) // Show newest first
   }
 

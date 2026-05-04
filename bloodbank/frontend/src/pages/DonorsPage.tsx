@@ -13,24 +13,24 @@ const DonorsPage: React.FC = () => {
     loadDonors()
   }, [])
 
-  const loadDonors = () => {
-    setDonors(listDonors())
+  const loadDonors = async () => {
+    setDonors(await listDonors())
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (editingId) {
-      updateDonor(editingId, form)
-      logAction('UPDATE_DONOR', undefined, `Updated donor ${editingId}`)
+      await updateDonor(editingId, form)
+      await logAction('UPDATE_DONOR', undefined, `Updated donor ${editingId}`)
     } else {
       const newId = `D${Date.now()}`
-      createDonor({ ...form, donorId: newId } as Donor)
-      logAction('CREATE_DONOR', undefined, `Created new donor ${newId}`)
+      await createDonor({ ...form, donorId: newId } as Donor)
+      await logAction('CREATE_DONOR', undefined, `Created new donor ${newId}`)
     }
     setForm({})
     setShowForm(false)
     setEditingId(null)
-    loadDonors()
+    await loadDonors()
   }
 
   const handleEdit = (donor: Donor) => {
@@ -39,11 +39,11 @@ const DonorsPage: React.FC = () => {
     setShowForm(true)
   }
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm('Are you sure?')) {
-      deleteDonor(id)
-      logAction('DELETE_DONOR', undefined, `Deleted donor ${id}`)
-      loadDonors()
+      await deleteDonor(id)
+      await logAction('DELETE_DONOR', undefined, `Deleted donor ${id}`)
+      await loadDonors()
     }
   }
 

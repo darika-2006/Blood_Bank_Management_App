@@ -13,24 +13,24 @@ const InventoryPage: React.FC = () => {
     loadInventory()
   }, [])
 
-  const loadInventory = () => {
-    setInventory(listInventory())
+  const loadInventory = async () => {
+    setInventory(await listInventory())
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (editingId) {
-      updateBloodUnit(editingId, form)
-      logAction('UPDATE_INVENTORY', undefined, `Updated blood unit ${editingId}`)
+      await updateBloodUnit(editingId, form)
+      await logAction('UPDATE_INVENTORY', undefined, `Updated blood unit ${editingId}`)
     } else {
       const newId = `U${Date.now()}`
-      createBloodUnit({ ...form, unitId: newId, status: 'available' } as BloodUnit)
-      logAction('CREATE_INVENTORY', undefined, `Added new blood unit ${newId}`)
+      await createBloodUnit({ ...form, unitId: newId, status: 'available' } as BloodUnit)
+      await logAction('CREATE_INVENTORY', undefined, `Added new blood unit ${newId}`)
     }
     setForm({})
     setShowForm(false)
     setEditingId(null)
-    loadInventory()
+    await loadInventory()
   }
 
   const handleEdit = (unit: BloodUnit) => {
@@ -39,11 +39,11 @@ const InventoryPage: React.FC = () => {
     setShowForm(true)
   }
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm('Are you sure?')) {
-      deleteBloodUnit(id)
-      logAction('DELETE_INVENTORY', undefined, `Deleted blood unit ${id}`)
-      loadInventory()
+      await deleteBloodUnit(id)
+      await logAction('DELETE_INVENTORY', undefined, `Deleted blood unit ${id}`)
+      await loadInventory()
     }
   }
 

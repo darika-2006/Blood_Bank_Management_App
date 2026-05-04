@@ -1,12 +1,30 @@
 import { Donation } from '../models/Donation'
-import { addItem, getItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'donations'
-
-export function listDonations(): Donation[] {
-  return getItem<Donation>(KEY)
+export function listDonations(): Promise<Donation[]> {
+  return apiRequest<Donation[]>('/donations')
 }
 
-export function createDonation(donation: Donation) {
-  addItem<Donation>(KEY, donation)
+/** Donor consent: creates a pending pledge (counts only after hospital confirms). */
+export function pledgeForRequest(requestId: string): Promise<Donation> {
+  return apiRequest<Donation>('/donations/pledge', {
+    method: 'POST',
+    body: JSON.stringify({ requestId }),
+  })
+}
+
+export function listPendingForHospital(): Promise<Donation[]> {
+  return apiRequest<Donation[]>('/donations/pending-for-hospital')
+}
+
+export function completeDonationByHospital(donationId: string): Promise<Donation> {
+  return apiRequest<Donation>(`/donations/${encodeURIComponent(donationId)}/complete`, {
+    method: 'POST',
+  })
+}
+
+export function rejectDonationByHospital(donationId: string): Promise<Donation> {
+  return apiRequest<Donation>(`/donations/${encodeURIComponent(donationId)}/reject`, {
+    method: 'POST',
+  })
 }

@@ -1,20 +1,18 @@
 import { Hospital } from '../models/Hospital'
-import { getItem, addItem, updateItem, removeItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'hospitals'
-
-export function listHospitals(): Hospital[] {
-  return getItem<Hospital>(KEY)
+export function listHospitals(): Promise<Hospital[]> {
+  return apiRequest<Hospital[]>('/hospitals')
 }
 
 export function createHospital(h: Hospital) {
-  addItem<Hospital>(KEY, h)
+  return apiRequest<Hospital>('/hospitals', { method: 'POST', body: JSON.stringify(h) })
 }
 
 export function updateHospital(id: string, patch: Partial<Hospital>) {
-  updateItem<Hospital>(KEY, i => i.hospitalId === id, i => ({ ...i, ...patch }))
+  return apiRequest<Hospital>(`/hospitals/${id}`, { method: 'PUT', body: JSON.stringify(patch) })
 }
 
 export function deleteHospital(id: string) {
-  removeItem<Hospital>(KEY, i => i.hospitalId === id)
+  return apiRequest<void>(`/hospitals/${id}`, { method: 'DELETE' })
 }

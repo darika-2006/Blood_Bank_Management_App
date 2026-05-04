@@ -1,24 +1,22 @@
 import { BloodUnit } from '../models/BloodUnit'
-import { getItem, addItem, updateItem, removeItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'inventory'
-
-export function listInventory(): BloodUnit[] {
-  return getItem<BloodUnit>(KEY)
+export function listInventory(): Promise<BloodUnit[]> {
+  return apiRequest<BloodUnit[]>('/inventory')
 }
 
 export function createBloodUnit(b: BloodUnit) {
-  addItem<BloodUnit>(KEY, b)
+  return apiRequest<BloodUnit>('/inventory', { method: 'POST', body: JSON.stringify(b) })
 }
 
 export function updateBloodUnit(id: string, patch: Partial<BloodUnit>) {
-  updateItem<BloodUnit>(KEY, i => i.unitId === id, i => ({ ...i, ...patch }))
+  return apiRequest<BloodUnit>(`/inventory/${id}`, { method: 'PUT', body: JSON.stringify(patch) })
 }
 
 export function deleteBloodUnit(id: string) {
-  removeItem<BloodUnit>(KEY, i => i.unitId === id)
+  return apiRequest<void>(`/inventory/${id}`, { method: 'DELETE' })
 }
 
-export function getByBloodGroup(group: string): BloodUnit[] {
-  return listInventory().filter(u => u.bloodGroup === group && u.status === 'available')
+export async function getByBloodGroup(group: string): Promise<BloodUnit[]> {
+  return (await listInventory()).filter(u => u.bloodGroup === group && u.status === 'available')
 }

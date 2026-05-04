@@ -13,29 +13,29 @@ const RequestsPage: React.FC = () => {
     loadRequests()
   }, [])
 
-  const loadRequests = () => {
-    setRequests(listRequests())
+  const loadRequests = async () => {
+    setRequests(await listRequests())
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (editingId) {
-      updateRequest(editingId, { ...form, priority: form.priority || 'normal' })
-      logAction('UPDATE_REQUEST', undefined, `Updated request ${editingId}`)
+      await updateRequest(editingId, { ...form, priority: form.priority || 'normal' })
+      await logAction('UPDATE_REQUEST', undefined, `Updated request ${editingId}`)
     } else {
       const newId = `R${Date.now()}`
-      createRequest({
+      await createRequest({
         ...form,
         requestId: newId,
         requestDate: new Date().toISOString().split('T')[0],
         priority: form.priority || 'normal'
       } as Request)
-      logAction('CREATE_REQUEST', undefined, `Created new request ${newId}`)
+      await logAction('CREATE_REQUEST', undefined, `Created new request ${newId}`)
     }
     setForm({})
     setShowForm(false)
     setEditingId(null)
-    loadRequests()
+    await loadRequests()
   }
 
   const handleEdit = (request: Request) => {
@@ -44,11 +44,11 @@ const RequestsPage: React.FC = () => {
     setShowForm(true)
   }
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm('Are you sure?')) {
-      deleteRequest(id)
-      logAction('DELETE_REQUEST', undefined, `Deleted request ${id}`)
-      loadRequests()
+      await deleteRequest(id)
+      await logAction('DELETE_REQUEST', undefined, `Deleted request ${id}`)
+      await loadRequests()
     }
   }
 

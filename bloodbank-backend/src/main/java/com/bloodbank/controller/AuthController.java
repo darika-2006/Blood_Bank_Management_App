@@ -133,18 +133,19 @@ public class AuthController {
                 return ResponseEntity.status(HttpStatus.CONFLICT)
                         .body("{\"error\": \"Donor email already registered\"}");
             }
-            if (donorRepository.existsByPhone(phone)) {
+            if (donorRepository.existsByContactNumber(phone)) {
                 return ResponseEntity.status(HttpStatus.CONFLICT)
                         .body("{\"error\": \"Donor phone already registered\"}");
             }
 
             // Create donor record
             Donor donor = new Donor();
+            donor.setDonorId("D" + System.currentTimeMillis());
             donor.setName(request.getName());
             donor.setAge(request.getAge());
             donor.setGender(request.getGender());
             donor.setBloodGroup(request.getBloodGroup());
-            donor.setPhone(phone);
+            donor.setContactNumber(phone);
             donor.setEmail(email);
             donor.setTotalDonations(0);
             donor.setIsActive(true);

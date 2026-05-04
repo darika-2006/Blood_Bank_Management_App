@@ -1,3 +1,5 @@
+export type DonationStatus = 'PENDING_APPROVAL' | 'COMPLETED' | 'REJECTED'
+
 export interface Donation {
   donationId: string
   donorId: string
@@ -8,4 +10,7 @@ export interface Donation {
   requestId?: string
   quantity: number
   donationDate: string
+  status?: DonationStatus | string
+  consentAt?: string
+  completedAt?: string
 }

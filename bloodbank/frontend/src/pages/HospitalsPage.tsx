@@ -13,24 +13,24 @@ const HospitalsPage: React.FC = () => {
     loadHospitals()
   }, [])
 
-  const loadHospitals = () => {
-    setHospitals(listHospitals())
+  const loadHospitals = async () => {
+    setHospitals(await listHospitals())
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (editingId) {
-      updateHospital(editingId, form)
-      logAction('UPDATE_HOSPITAL', undefined, `Updated hospital ${editingId}`)
+      await updateHospital(editingId, form)
+      await logAction('UPDATE_HOSPITAL', undefined, `Updated hospital ${editingId}`)
     } else {
       const newId = `H${Date.now()}`
-      createHospital({ ...form, hospitalId: newId } as Hospital)
-      logAction('CREATE_HOSPITAL', undefined, `Created new hospital ${newId}`)
+      await createHospital({ ...form, hospitalId: newId } as Hospital)
+      await logAction('CREATE_HOSPITAL', undefined, `Created new hospital ${newId}`)
     }
     setForm({})
     setShowForm(false)
     setEditingId(null)
-    loadHospitals()
+    await loadHospitals()
   }
 
   const handleEdit = (hospital: Hospital) => {
@@ -39,11 +39,11 @@ const HospitalsPage: React.FC = () => {
     setShowForm(true)
   }
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm('Are you sure?')) {
-      deleteHospital(id)
-      logAction('DELETE_HOSPITAL', undefined, `Deleted hospital ${id}`)
-      loadHospitals()
+      await deleteHospital(id)
+      await logAction('DELETE_HOSPITAL', undefined, `Deleted hospital ${id}`)
+      await loadHospitals()
     }
   }
 

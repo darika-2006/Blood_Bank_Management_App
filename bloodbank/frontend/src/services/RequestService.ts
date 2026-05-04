@@ -1,24 +1,22 @@
 import { Request } from '../models/Request'
-import { getItem, addItem, updateItem, removeItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'requests'
-
-export function listRequests(): Request[] {
-  return getItem<Request>(KEY)
+export function listRequests(): Promise<Request[]> {
+  return apiRequest<Request[]>('/requests')
 }
 
 export function createRequest(r: Request) {
-  addItem<Request>(KEY, r)
+  return apiRequest<Request>('/requests', { method: 'POST', body: JSON.stringify(r) })
 }
 
 export function updateRequest(id: string, patch: Partial<Request>) {
-  updateItem<Request>(KEY, i => i.requestId === id, i => ({ ...i, ...patch }))
+  return apiRequest<Request>(`/requests/${id}`, { method: 'PUT', body: JSON.stringify(patch) })
 }
 
 export function deleteRequest(id: string) {
-  removeItem<Request>(KEY, i => i.requestId === id)
+  return apiRequest<void>(`/requests/${id}`, { method: 'DELETE' })
 }
 
-export function getByHospital(hospitalId: string): Request[] {
-  return listRequests().filter(r => r.hospitalId === hospitalId)
+export async function getByHospital(hospitalId: string): Promise<Request[]> {
+  return (await listRequests()).filter(r => r.hospitalId === hospitalId)
 }

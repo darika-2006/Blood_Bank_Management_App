@@ -19,10 +19,9 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
         .csrf(csrf -> csrf.disable())
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/api/auth/**").permitAll()
-            .requestMatchers("/h2-console/**").permitAll()
             .anyRequest().permitAll()
         )
-        .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable()));
+        .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));
 
     return http.build();
 }
@@ -32,6 +31,8 @@ public org.springframework.web.filter.CorsFilter corsFilter() {
 
     config.setAllowCredentials(true);
     config.addAllowedOrigin("http://localhost:5173");
+    config.addAllowedOrigin("http://localhost:5174");
+    config.addAllowedOrigin("http://localhost:3000");
     config.addAllowedHeader("*");
     config.addAllowedMethod("*");
 

@@ -13,24 +13,24 @@ const AdminsPage: React.FC = () => {
     loadAdmins()
   }, [])
 
-  const loadAdmins = () => {
-    setAdmins(listAdmins())
+  const loadAdmins = async () => {
+    setAdmins(await listAdmins())
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (editingId) {
-      updateAdmin(editingId, form)
-      logAction('UPDATE_ADMIN', undefined, `Updated admin ${editingId}`)
+      await updateAdmin(editingId, form)
+      await logAction('UPDATE_ADMIN', undefined, `Updated admin ${editingId}`)
     } else {
       const newId = `A${Date.now()}`
-      createAdmin({ ...form, adminId: newId } as Admin)
-      logAction('CREATE_ADMIN', undefined, `Created new admin ${newId}`)
+      await createAdmin({ ...form, adminId: newId } as Admin)
+      await logAction('CREATE_ADMIN', undefined, `Created new admin ${newId}`)
     }
     setForm({})
     setShowForm(false)
     setEditingId(null)
-    loadAdmins()
+    await loadAdmins()
   }
 
   const handleEdit = (admin: Admin) => {

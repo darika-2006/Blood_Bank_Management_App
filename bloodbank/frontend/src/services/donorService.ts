@@ -1,20 +1,18 @@
 import { Donor } from '../models/Donor'
-import { getItem, addItem, updateItem, removeItem } from './storage'
+import { apiRequest } from './api'
 
-const KEY = 'donors'
-
-export function listDonors(): Donor[] {
-  return getItem<Donor>(KEY)
+export function listDonors(): Promise<Donor[]> {
+  return apiRequest<Donor[]>('/donors')
 }
 
 export function createDonor(d: Donor) {
-  addItem<Donor>(KEY, d)
+  return apiRequest<Donor>('/donors', { method: 'POST', body: JSON.stringify(d) })
 }
 
 export function updateDonor(id: string, patch: Partial<Donor>) {
-  updateItem<Donor>(KEY, i => i.donorId === id, i => ({ ...i, ...patch }))
+  return apiRequest<Donor>(`/donors/${id}`, { method: 'PUT', body: JSON.stringify(patch) })
 }
 
 export function deleteDonor(id: string) {
-  removeItem<Donor>(KEY, i => i.donorId === id)
+  return apiRequest<void>(`/donors/${id}`, { method: 'DELETE' })
 }

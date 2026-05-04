@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { createDonor, listDonors } from '../services/donorService'
 import './LoginPage.css'
 
 const RegisterPage: React.FC = () => {
@@ -59,22 +58,6 @@ const RegisterPage: React.FC = () => {
       if (!response.ok) {
         setError(data.error || 'Registration failed')
       } else {
-        const existingDonor = listDonors().find(
-          donor => donor.email?.toLowerCase() === form.email.toLowerCase()
-        )
-        if (!existingDonor) {
-          createDonor({
-            donorId: `D${Date.now()}`,
-            name: form.name,
-            age: parseInt(form.age),
-            gender: form.gender,
-            bloodGroup: form.bloodGroup,
-            contactNumber: form.phone,
-            email: form.email,
-            lastDonationDate: null,
-            totalDonations: 0,
-          })
-        }
         setSuccess('Registration successful! You can now login.')
         setTimeout(() => navigate('/login'), 2000)
       }

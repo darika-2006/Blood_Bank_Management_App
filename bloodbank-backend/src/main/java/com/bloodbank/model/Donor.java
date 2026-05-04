@@ -19,6 +19,9 @@ public class Donor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "donor_id", unique = true)
+    private String donorId;
+
     @Column(nullable = false)
     private String name;
 
@@ -31,11 +34,17 @@ public class Donor {
     @Column(nullable = false)
     private String bloodGroup;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "contact_number", unique = true)
+    private String contactNumber;
+
+    @Column(name = "phone")
     private String phone;
 
     @Column(nullable = false)
     private String email;
+
+    @Column(length = 500)
+    private String address;
 
     @Column(name = "last_donation_date")
     private LocalDate lastDonationDate;
@@ -54,14 +63,17 @@ public class Donor {
 
     public Donor() {}
 
-    public Donor(Long id, String name, Integer age, String gender, String bloodGroup, String phone, String email, LocalDate lastDonationDate, Integer totalDonations, Boolean isActive, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Donor(Long id, String donorId, String name, Integer age, String gender, String bloodGroup, String contactNumber, String email, String address, LocalDate lastDonationDate, Integer totalDonations, Boolean isActive, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
+        this.donorId = donorId;
         this.name = name;
         this.age = age;
         this.gender = gender;
         this.bloodGroup = bloodGroup;
-        this.phone = phone;
+        this.contactNumber = contactNumber;
+        this.phone = contactNumber;
         this.email = email;
+        this.address = address;
         this.lastDonationDate = lastDonationDate;
         this.totalDonations = totalDonations;
         this.isActive = isActive;
@@ -75,6 +87,14 @@ public class Donor {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getDonorId() {
+        return donorId;
+    }
+
+    public void setDonorId(String donorId) {
+        this.donorId = donorId;
     }
 
     public String getName() {
@@ -109,11 +129,21 @@ public class Donor {
         this.bloodGroup = bloodGroup;
     }
 
+    public String getContactNumber() {
+        return contactNumber;
+    }
+
+    public void setContactNumber(String contactNumber) {
+        this.contactNumber = contactNumber;
+        this.phone = contactNumber;
+    }
+
     public String getPhone() {
-        return phone;
+        return contactNumber != null ? contactNumber : phone;
     }
 
     public void setPhone(String phone) {
+        this.contactNumber = phone;
         this.phone = phone;
     }
 
@@ -123,6 +153,14 @@ public class Donor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 
     public LocalDate getLastDonationDate() {
@@ -167,6 +205,9 @@ public class Donor {
 
     @PrePersist
     protected void onCreate() {
+        if (donorId == null || donorId.isBlank()) {
+            donorId = "D" + System.currentTimeMillis();
+        }
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
